@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Resultado de la predicción{% endblock %}
+
+{% block content %}
+<div class="page-purpose" style="max-width: 42rem; margin-left: auto; margin-right: auto;">
+  <strong>Para qué sirve esta página.</strong>
+  Resume el resultado de <strong>tu última predicción individual</strong>. La figura de abajo se genera al vuelo con los datos que acabas de enviar y las probabilidades del modelo seleccionado (no confundir con las matrices de la página de métricas, que miden el error sobre muchas filas de prueba).
+</div>
+
+<div class="card result-hero">
+  <h2 style="margin-bottom: 0.5rem;">Resultado de la predicción</h2>
+  <p style="color: var(--muted); max-width: 28rem; margin: 0 auto;">
+    La estimación se basa en la mediana de precios del conjunto de entrenamiento: valores por encima se etiquetan como rango de precio alto, y por debajo como bajo.
+  </p>
+
+  {% if es_alto %}
+    <p class="result-badge alto">Rango de precio alto</p>
+    <p style="color: var(--muted); margin-top: 1rem;">El modelo sitúa este vehículo en el grupo de precios <strong>superiores</strong> a la mediana.</p>
+  {% else %}
+    <p class="result-badge bajo">Rango de precio bajo</p>
+    <p style="color: var(--muted); margin-top: 1rem;">El modelo sitúa este vehículo en el grupo de precios <strong>inferiores</strong> a la mediana.</p>
+  {% endif %}
+
+  {% if img_resumen %}
+  <figure style="margin: 2rem auto 0; max-width: min(920px, 100%);">
+    <img src="{{ img_resumen }}" alt="Gráfico con los datos enviados y la confianza del modelo" style="width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); background: #fff;">
+    <figcaption style="color: var(--muted); font-size: 0.88rem; margin-top: 0.65rem;">
+      Gráfico generado con tus seis campos y la probabilidad estimada de precio bajo / alto.
+    </figcaption>
+  </figure>
+  {% endif %}
+
+  <div class="form-actions" style="justify-content: center; margin-top: 2rem;">
+    <a class="btn" href="{{ url_for('index') }}">Nueva predicción</a>
+    <a class="btn btn-secondary" href="{{ url_for('metricas') }}">Ver métricas</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Cómo compartir la app{% endblock %}
+
+{% block content %}
+<div class="page-purpose" style="margin-bottom: 1.5rem;">
+  <strong>Para qué sirve esta página.</strong>
+  Aquí tienes formas rápidas de que tu profesor abra la aplicación desde su portátil sin instalar nada en su equipo:
+  un <em>túnel HTTPS</em> desde tu PC (ideal para una clase o entrega) o un <em>alojamiento gratuito</em> (enlace fijo varios días).
+</div>
+
+<div class="card">
+  <h2>Opción A — Enlace temporal desde tu computadora (ngrok)</h2>
+  <ol style="color: var(--muted); padding-left: 1.2rem;">
+    <li style="margin-bottom: 0.6rem;">Instala ngrok desde <a href="https://ngrok.com/download" target="_blank" rel="noopener">https://ngrok.com/download</a> y crea una cuenta gratuita si te pide token.</li>
+    <li style="margin-bottom: 0.6rem;">En una terminal, dentro de la carpeta del proyecto, ejecuta: <code>python app.py</code> (debe verse en <code>http://127.0.0.1:5000</code>).</li>
+    <li style="margin-bottom: 0.6rem;">En otra terminal ejecuta: <code>ngrok http 5000</code></li>
+    <li>Copia la URL que empiece por <code>https://</code> (por ejemplo <code>https://abcd-12.ngrok-free.app</code>) y pásala al profesor. Ese enlace solo funciona mientras tu PC y ngrok sigan encendidos.</li>
+  </ol>
+  <p style="color: var(--muted); font-size: 0.92rem; margin-top: 1rem;">
+    Alternativa parecida: <a href="https://localtunnel.github.io/www/" target="_blank" rel="noopener">LocalTunnel</a> (<code>npx localtunnel --port 5000</code>).
+  </p>
+</div>
+
+<div class="card">
+  <h2>Opción B — Enlace fijo en la nube (Render u otro PaaS)</h2>
+  <p style="color: var(--muted); margin-top: 0;">
+    Sube el proyecto a un repositorio Git (GitHub, GitLab). En <a href="https://render.com" target="_blank" rel="noopener">https://render.com</a> crea un <strong>Web Service</strong>,
+    indica el repositorio, comando de arranque <code>gunicorn app:app --bind 0.0.0.0:$PORT</code> y la raíz del servicio en la carpeta de tu repo (por ejemplo <code>final-final</code> o la carpeta donde esté <code>app.py</code>).
+    Render te dará una URL pública <code>https://…onrender.com</code>. Incluye en el panel las variables de entorno que pida tu cuenta (ninguna obligatoria para esta app básica).
+  </p>
+  <p style="color: var(--muted); font-size: 0.92rem;">
+    En el proyecto hay un <code>Procfile</code> y <code>requisitos.txt</code> con <code>gunicorn</code>. En Render, el build debe ser <code>pip install -r requisitos.txt</code>.
+  </p>
+</div>
+
+<div class="card">
+  <h2>Opción C — Red local del aula (misma Wi‑Fi)</h2>
+  <p style="color: var(--muted); margin: 0;">
+    Si el profesor está en la misma red, puedes arrancar Flask con <code>app.run(debug=True, host="0.0.0.0", port=5000)</code> y pasarle tu IP local
+    (por ejemplo <code>http://192.168.1.50:5000</code>). Solo funciona dentro de esa red y puede requerir permiso del firewall de Windows.
+  </p>
+</div>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="{{ url_for('index') }}">← Volver al inicio</a>
+</p>
+{% endblock %}

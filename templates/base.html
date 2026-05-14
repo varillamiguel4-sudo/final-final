@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Predicción de precios de vehículos{% endblock %} · Proyecto ML</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <p class="brand-kicker">Inteligencia analítica · Dataset Imports 1985</p>
+      <h1 class="brand-title">Predicción de precios de vehículos con aprendizaje automático</h1>
+      <p class="brand-sub">Con solo <strong>seis valores</strong> (tres listas y tres números) se estima si el precio tendería a un rango <strong>alto</strong> o <strong>bajo</strong> respecto a la mediana del conjunto de entrenamiento. El modelo asume el resto de variables como no informadas.</p>
+      <nav class="nav-pills" aria-label="Navegación principal">
+        <a href="{{ url_for('index') }}">Predicción individual</a>
+        <a href="{{ url_for('metricas') }}">Métricas de modelos</a>
+        <a href="{{ url_for('lotes') }}">Predicción por lotes</a>
+        <a href="{{ url_for('compartir') }}">Cómo compartir (profesor)</a>
+      </nav>
+    </header>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <p>Creador: <strong>Miguel Varilla</strong></p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Métricas de los modelos{% endblock %}
+
+{% block content %}
+<div class="page-purpose">
+  <strong>Para qué sirve esta página.</strong>
+  Sirve para <strong>evaluar la calidad</strong> de los modelos entrenados: se usan filas <strong>reservadas para prueba</strong> (no las que escribes en el formulario).
+  Las imágenes son <strong>matrices de confusión</strong> que comparan la etiqueta real de esas filas con lo que predice cada modelo. Son fijas en estructura (filas reales vs columnas predichas) y cambian solo si cambias el código o los datos de entrenamiento.
+</div>
+
+<div class="card">
+  <h2>Evaluación en conjunto de prueba</h2>
+  <p style="color: var(--muted); margin-top: -0.25rem;">
+    Cada vez que entras aquí se vuelven a calcular informes y gráficas sobre el mismo conjunto de prueba (20 % del dataset, aleatorio fijo con <code>random_state=42</code>).
+    La variable objetivo indica si el precio del vehículo está <strong>por encima</strong> o <strong>por debajo</strong> de la mediana del conjunto completo.
+  </p>
+</div>
+
+<div class="metrics-grid">
+  <div class="card">
+    <h2>Regresión logística</h2>
+    <p class="accuracy">Precisión (accuracy): {{ '%.4f'|format(acc1) }}</p>
+    <pre class="report" aria-label="Informe regresión logística">{{ rep1 }}</pre>
+    <figure>
+      <figcaption style="color: var(--muted); font-size: 0.9rem;">Matriz de confusión</figcaption>
+      <img src="{{ img1 }}?v={{ cache_bust }}" alt="Matriz de confusión del modelo de regresión logística" width="400" loading="lazy">
+    </figure>
+  </div>
+
+  <div class="card">
+    <h2>Red neuronal artificial (MLP)</h2>
+    <p class="accuracy">Precisión (accuracy): {{ '%.4f'|format(acc2) }}</p>
+    <pre class="report" aria-label="Informe red neuronal">{{ rep2 }}</pre>
+    <figure>
+      <figcaption style="color: var(--muted); font-size: 0.9rem;">Matriz de confusión</figcaption>
+      <img src="{{ img2 }}?v={{ cache_bust }}" alt="Matriz de confusión del modelo de red neuronal" width="400" loading="lazy">
+    </figure>
+  </div>
+</div>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="{{ url_for('index') }}">← Volver al inicio</a>
+</p>
+{% endblock %}

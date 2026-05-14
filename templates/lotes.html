@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Predicción por lotes{% endblock %}
+
+{% block content %}
+<div class="page-purpose">
+  <strong>Para qué sirve esta página.</strong>
+  Permite subir un <strong>archivo CSV</strong> con muchas filas (varios vehículos) y obtener una predicción de rango de precio para cada fila usando regresión logística.
+  Acepta distintos separadores y nombres de columnas en español o inglés; las columnas que no vengan se consideran ausentes.
+</div>
+
+<div class="card">
+  <h2>Carga masiva de vehículos (CSV)</h2>
+  <p style="color: var(--muted); margin-top: -0.25rem;">
+    Acepta CSV separados por <strong>coma, punto y coma o tabulador</strong>, con codificación habitual (UTF-8, Latin-1, Windows).
+    Puedes usar <strong>nombres en inglés del dataset</strong> o <strong>sinónimos en español</strong> (por ejemplo <code>marca</code> → <code>make</code>).
+    Si faltan columnas, se completan como ausentes. La columna <code>precio</code> / <code>price</code>, si existe, <strong>no se usa</strong> para predecir.
+    Se usa el modelo de <strong>regresión logística</strong>.
+  </p>
+
+  {% if error %}
+  <div class="card" style="margin-top: 1rem; border-color: rgba(240, 180, 41, 0.45); background: rgba(240, 180, 41, 0.08);">
+    <p style="margin: 0; color: var(--warn); font-weight: 600;">{{ error }}</p>
+  </div>
+  {% endif %}
+
+  {% if info %}
+  <div class="card" style="margin-top: 1rem; border-color: rgba(61, 214, 195, 0.35);">
+    <p style="margin: 0; color: var(--muted); font-size: 0.95rem;">{{ info }}</p>
+  </div>
+  {% endif %}
+
+  <form method="POST" enctype="multipart/form-data" class="upload-zone" style="margin-top: 1.25rem;">
+    <label for="archivo-csv" style="display: block; margin-bottom: 0.75rem; font-weight: 600;">Archivo CSV</label>
+    <input type="file" name="archivo" id="archivo-csv" accept=".csv,text/csv" required>
+    <div class="form-actions" style="justify-content: center; margin-top: 1.25rem;">
+      <button type="submit" class="btn">Procesar archivo</button>
+    </div>
+  </form>
+</div>
+
+{% if resultados is not none %}
+<div class="card">
+  <h2>Predicciones por fila</h2>
+  <p style="color: var(--muted); margin-top: -0.25rem;">Cada elemento corresponde al orden de las filas del archivo cargado.</p>
+  <ol class="results-ordered">
+    {% for r in resultados %}
+      <li>
+        {% if r == 1 %}
+          <strong>Rango de precio alto</strong> (por encima de la mediana)
+        {% else %}
+          <strong>Rango de precio bajo</strong> (por debajo de la mediana)
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</div>
+{% endif %}
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="{{ url_for('index') }}">← Volver al inicio</a>
+</p>
+{% endblock %}

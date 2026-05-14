@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Predicción individual{% endblock %}
+
+{% block content %}
+<div class="page-purpose">
+  <strong>Para qué sirve esta página.</strong>
+  Aquí introduces <strong>un solo vehículo</strong> con seis datos (marca, carrocería, combustible y tres números). La aplicación indica si el modelo clasifica ese caso como
+  <strong>rango de precio alto o bajo</strong> respecto a la mediana del dataset de entrenamiento, y muestra una <strong>gráfica generada con tus valores</strong> y la confianza del algoritmo que elijas.
+</div>
+
+<form method="POST" action="{{ url_for('predecir') }}" class="card" novalidate>
+  <h2>Formulario corto (6 campos)</h2>
+  <p style="color: var(--muted); margin-top: -0.25rem; font-size: 0.95rem;">
+    Solo se piden <strong>tres datos categóricos</strong> y <strong>tres numéricos</strong>. Usa punto como separador decimal (por ejemplo <code>130</code> o <code>99.8</code>).
+    El resto de variables del modelo se tratan como no aportadas (ceros en las columnas correspondientes), así que el resultado es orientativo.
+  </p>
+
+  <div class="form-grid">
+    {% for titulo_seccion, campos in bloques %}
+      <h3 class="section-title">{{ titulo_seccion }}</h3>
+      {% for campo in campos %}
+        <div class="field">
+          <label for="f-{{ campo }}">{{ etiquetas[campo] }}</label>
+          {% if campo in categoricas %}
+            <select name="{{ campo }}" id="f-{{ campo }}" required>
+              <option value="" disabled selected>Seleccione una opción…</option>
+              {% for op in opciones[campo] %}
+                <option value="{{ op }}">{{ op }}</option>
+              {% endfor %}
+            </select>
+          {% else %}
+            <input
+              type="text"
+              name="{{ campo }}"
+              id="f-{{ campo }}"
+              required
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="Ej. 130"
+            >
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% endfor %}
+
+    <h3 class="section-title">Modelo de clasificación</h3>
+    <div class="field">
+      <label for="f-modelo">Algoritmo a utilizar</label>
+      <select name="modelo" id="f-modelo" required>
+        <option value="logistica" selected>Regresión logística</option>
+        <option value="neuronal">Red neuronal (MLP)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn">Obtener predicción</button>
+    <a class="btn btn-secondary" href="{{ url_for('metricas') }}">Ver métricas</a>
+  </div>
+</form>
+{% endblock %}
